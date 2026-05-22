@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial;
+        }
+
+        :root{
+            --bg:#0f172a;
+            --card:#111c33;
+            --text:#ffffff;
+            --accent:#38bdf8;
+            --input:#1e293b;
+            --border:#334155;
+        }
+
+        body.light{
+            --bg:#f4f6f9;
+            --card:#ffffff;
+            --text:#111;
+            --accent:#2563eb;
+            --input:#ffffff;
+            --border:#cbd5e1;
+        }
+
+        body{
+            background:var(--bg);
+            color:var(--text);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            transition:0.3s;
+        }
+
+        .container{
+            width:400px;
+            background:var(--card);
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.5);
+            animation:fadeUp 1s ease;
+            position:relative;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:20px;
+            color:var(--accent);
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-top:10px;
+            border:none;
+            border-radius:8px;
+            background:var(--input);
+            color:var(--text);
+            border:1px solid var(--border);
+            outline:none;
+        }
+
+        input:focus{
+            border-color:var(--accent);
+            box-shadow:0 0 8px var(--accent);
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:20px;
+            border:none;
+            border-radius:8px;
+            background:var(--accent);
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:scale(1.03);
+            background:#22c55e;
+        }
+
+        p{
+            text-align:center;
+            margin-top:15px;
+        }
+
+        a{
+            color:var(--accent);
+            cursor:pointer;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .toggle{
+            position:absolute;
+            top:15px;
+            right:15px;
+            width:45px;
+            height:45px;
+            border:none;
+            border-radius:50%;
+            background:var(--accent);
+            color:white;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        .register-box{
+            display:none;
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <button class="toggle" onclick="toggleTheme()">🌙</button>
+
+    <!-- LOGIN FORM -->
+    <div class="login-box" id="loginBox">
+
+        <h1>📚 Login</h1>
+
+        <input type="text" id="loginUser" placeholder="Enter Username">
+
+        <input type="password" id="loginPass" placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+        <p>
+            Don't have account?
+            <a onclick="showRegister()">Register</a>
+        </p>
+
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="register-box" id="registerBox">
+
+        <h1>📝 Register</h1>
+
+        <input type="text" id="regName" placeholder="Enter Name">
+
+        <input type="email" id="regEmail" placeholder="Enter Email">
+
+        <input type="password" id="regPass" placeholder="Enter Password">
+
+        <button onclick="register()">Register</button>
+
+        <p>
+            Already have account?
+            <a onclick="showLogin()">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+<script src="app.js">
+
+    // // THEME TOGGLE
+    // function toggleTheme(){
+    //     document.body.classList.toggle("light");
+    // }
+
+    // // SHOW REGISTER
+    // function showRegister(){
+    //     document.getElementById("loginBox").style.display="none";
+    //     document.getElementById("registerBox").style.display="block";
+    // }
+
+    // // SHOW LOGIN
+    // function showLogin(){
+    //     document.getElementById("registerBox").style.display="none";
+    //     document.getElementById("loginBox").style.display="block";
+    // }
+
+    // // REGISTER FUNCTION
+    // function register(){
+
+    //     let name=document.getElementById("regName").value;
+    //     let email=document.getElementById("regEmail").value;
+    //     let pass=document.getElementById("regPass").value;
+
+    //     if(name=="" || email=="" || pass==""){
+    //         alert("Please fill all fields");
+    //     }
+    //     else{
+
+    //         localStorage.setItem("username",email);
+    //         localStorage.setItem("password",pass);
+
+    //         alert("Registration Successful");
+
+    //         showLogin();
+    //     }
+    // }
+
+    // // LOGIN FUNCTION
+    // function login(){
+
+    //     let username=document.getElementById("loginUser").value;
+    //     let password=document.getElementById("loginPass").value;
+
+    //     let storedUser=localStorage.getItem("username");
+    //     let storedPass=localStorage.getItem("password");
+
+    //     if(username==storedUser && password==storedPass){
+
+    //         alert("Login Successful");
+
+    //         window.location.href="dashboard.html";
+    //     }
+    //     else{
+    //         alert("Invalid Username or Password");
+    //     }
+    // }
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
+
+📚 Library Management System – Project Description
+
+The Library Management System is a web-based application developed using HTML, CSS, and JavaScript to efficiently manage library operations. It allows administrators to perform essential tasks such as adding, updating, issuing, and returning books, as well as managing student records and generating reports.
+
+The system features a modern, responsive, and user-friendly interface with a professional dashboard, ensuring smooth navigation and better user experience. It also uses local storage for data management, enabling basic functionality without a backend database.
+
+This project demonstrates core concepts of frontend development, UI design, and CRUD operations, making library management simple, fast, and organized. -->

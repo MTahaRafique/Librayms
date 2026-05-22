@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+
+    <style>
+
+    
+        :root {
+            --bg: #0f172a;
+            --card: #111c33;
+            --text: #ffffff;
+            --accent: #38bdf8;
+            --input: #1e293b;
+            --border: #334155;
+            --table-head: #1e293b;
+            --row-hover: #1f2937;
+            --hover: #22c55e;
+        }
+
+        body.light {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #111;
+            --accent: #2563eb;
+            --input: #ffffff;
+            --border: #cbd5e1;
+            --table-head: #e2e8f0;
+            --row-hover: #f1f5f9;
+            --hover: #16a34a;
+        }
+
+    
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent);
+            margin-top: 20px;
+        }
+
+       
+        nav {
+            text-align: center;
+            background: var(--card);
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+       
+        .container {
+            width: 90%;
+            margin: 30px auto;
+        }
+
+       
+        .form-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--input);
+            color: var(--text);
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: var(--hover);
+            transform: scale(1.05);
+        }
+
+     
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        th {
+            background: var(--table-head);
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: var(--row-hover);
+        }
+
+        .edit-btn {
+            background: #38bdf8;
+            color: white;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+       
+        .toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+
+            width: 45px;
+            height: 45px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--accent);
+            color: white;
+
+            font-size: 18px;
+            cursor: pointer;
+
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .toggle:hover {
+            transform: scale(1.1);
+            background: var(--hover);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleTheme()">☀</button>
+
+<h1>🎓 Students</h1>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="addbook.html">Add Book</a>
+    <a href="managebooks.html">Manage Books</a>
+    <a href="issuebooks.html">Issue Books</a>
+    <a href="returnbooks.html">Return Books</a>
+    <a href="students.html">Students</a>
+    <a href="reports.html">Reports</a>
+    <a href="settings.html">Settings</a>
+</nav>
+
+<div class="container">
+
+    <div class="form-card">
+
+        <h2>Add Student</h2>
+
+        <input type="text" id="studentName" placeholder="Student Name">
+
+        <input type="text" id="rollNo" placeholder="Roll Number">
+
+        <input type="text" id="department" placeholder="Department">
+
+        <button onclick="addStudent()">
+            Add Student
+        </button>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Department</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody id="studentTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="app.js">
+
+    // function toggleTheme() {
+
+    //     document.body.classList.toggle("light");
+    // }
+
+    // function addStudent() {
+
+    //     let name = document.getElementById("studentName").value;
+
+    //     let roll = document.getElementById("rollNo").value;
+
+    //     let department = document.getElementById("department").value;
+
+    //     if(name === "" || roll === "" || department === "") {
+
+    //         alert("Please Fill All Fields");
+
+    //         return;
+    //     }
+
+    //     let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    //     let student = {
+
+    //         id: students.length + 1,
+    //         name: name,
+    //         roll: roll,
+    //         department: department
+    //     };
+
+    //     students.push(student);
+
+    //     localStorage.setItem("students", JSON.stringify(students));
+
+    //     alert("Student Added Successfully!");
+
+    //     document.getElementById("studentName").value = "";
+    //     document.getElementById("rollNo").value = "";
+    //     document.getElementById("department").value = "";
+
+    //     loadStudents();
+    // }
+
+   
+    // function loadStudents() {
+
+    //     let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    //     let table = document.getElementById("studentTable");
+
+    //     table.innerHTML = "";
+
+    //     students.forEach((student, index) => {
+
+    //         table.innerHTML += `
+
+    //             <tr>
+
+    //                 <td>${student.id}</td>
+
+    //                 <td>${student.name}</td>
+
+    //                 <td>${student.roll}</td>
+
+    //                 <td>${student.department}</td>
+
+    //                 <td>
+
+    //                     <button class="edit-btn"
+    //                     onclick="editStudent(${index})">
+    //                         Edit
+    //                     </button>
+
+    //                     <button class="delete-btn"
+    //                     onclick="deleteStudent(${index})">
+    //                         Delete
+    //                     </button>
+
+    //                 </td>
+
+    //             </tr>
+
+    //         `;
+    //     });
+    // }
+
+
+    // function deleteStudent(index) {
+
+    //     let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    //     students.splice(index, 1);
+
+    //     localStorage.setItem("students", JSON.stringify(students));
+
+    //     loadStudents();
+
+    //     alert("Student Deleted");
+    // }
+
+    // function editStudent(index) {
+
+    //     let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    //     let newName = prompt(
+    //         "Enter New Name",
+    //         students[index].name
+    //     );
+
+    //     if(newName != null) {
+
+    //         students[index].name = newName;
+
+    //         localStorage.setItem("students", JSON.stringify(students));
+
+    //         loadStudents();
+
+    //         alert("Student Updated");
+    //     }
+    // }
+
+    // loadStudents();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

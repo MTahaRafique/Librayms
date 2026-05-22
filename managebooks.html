@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Books</title>
+
+    <style>
+
+        
+        :root {
+            --bg: #0f172a;
+            --card: #111c33;
+            --text: #ffffff;
+            --accent: #38bdf8;
+            --table-head: #1e293b;
+            --row-hover: #1f2937;
+            --border: #334155;
+            --hover: #22c55e;
+        }
+
+        body.light {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #111;
+            --accent: #2563eb;
+            --table-head: #e2e8f0;
+            --row-hover: #f1f5f9;
+            --border: #cbd5e1;
+            --hover: #16a34a;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: var(--bg);
+            color: var(--text);
+            transition: 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--accent);
+            margin-top: 20px;
+        }
+
+        nav {
+            text-align: center;
+            background: var(--card);
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            margin: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+      
+        .table-container {
+            width: 90%;
+            margin: 30px auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+        }
+
+        th {
+            background: var(--table-head);
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: var(--row-hover);
+        }
+
+        .available {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+    
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 5px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .edit {
+            background: #38bdf8;
+        }
+
+        .delete {
+            background: #ef4444;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+   
+        .toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+
+            width: 45px;
+            height: 45px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: var(--accent);
+            color: white;
+
+            font-size: 18px;
+            cursor: pointer;
+
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .toggle:hover {
+            transform: scale(1.1);
+            background: var(--hover);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleTheme()">☀</button>
+
+<h1>📖 Manage Books</h1>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="addbook.html">Add Book</a>
+    <a href="managebooks.html">Manage Books</a>
+    <a href="issuebooks.html">Issue Books</a>
+    <a href="returnbooks.html">Return Books</a>
+    <a href="students.html">Students</a>
+    <a href="reports.html">Reports</a>
+    <a href="settings.html">Settings</a>
+</nav>
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book Name</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="bookTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="app.js">
+
+ 
+    // function toggleTheme() {
+    //     document.body.classList.toggle("light");
+    // }
+
+    // function loadBooks() {
+
+    //     let books = JSON.parse(localStorage.getItem("books")) || [];
+
+    //     let table = document.getElementById("bookTable");
+
+    //     table.innerHTML = "";
+
+    //     if(books.length === 0) {
+
+    //         table.innerHTML = `
+    //             <tr>
+    //                 <td colspan="7" style="text-align:center;">
+    //                     No Books Found
+    //                 </td>
+    //             </tr>
+    //         `;
+
+    //         return;
+    //     }
+
+    //     books.forEach((book, index) => {
+
+    //         table.innerHTML += `
+    //             <tr>
+
+    //                 <td>${book.id}</td>
+
+    //                 <td>${book.name}</td>
+
+    //                 <td>${book.author}</td>
+
+    //                 <td>${book.category}</td>
+
+    //                 <td>${book.quantity}</td>
+
+    //                 <td class="available">Available</td>
+
+    //                 <td>
+    //                     <button class="btn edit"
+    //                     onclick="editBook(${index})">
+    //                     Edit
+    //                     </button>
+
+    //                     <button class="btn delete"
+    //                     onclick="deleteBook(${index})">
+    //                     Delete
+    //                     </button>
+    //                 </td>
+
+    //             </tr>
+    //         `;
+    //     });
+    // }
+
+    // function deleteBook(index) {
+
+    //     let books = JSON.parse(localStorage.getItem("books")) || [];
+
+    //     books.splice(index, 1);
+
+    //     localStorage.setItem("books", JSON.stringify(books));
+
+    //     loadBooks();
+
+    //     alert("Book Deleted Successfully!");
+    // }
+
+   
+    // function editBook(index) {
+
+    //     let books = JSON.parse(localStorage.getItem("books")) || [];
+
+    //     let book = books[index];
+
+    //     let newName = prompt("Edit Book Name", book.name);
+
+    //     if(newName != null) {
+
+    //         book.name = newName;
+
+    //         localStorage.setItem("books", JSON.stringify(books));
+
+    //         loadBooks();
+
+    //         alert("Book Updated Successfully!");
+    //     }
+    // }
+
+  
+    // loadBooks();
+
+</script>
+
+</body>
+</html>

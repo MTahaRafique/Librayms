@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Library System</title>
+
+    <style>
+       
+        :root {
+            --bg-color: #0f172a;
+            --card-color: #111c33;
+            --text-color: #ffffff;
+            --accent: #38bdf8;
+            --hover: #22c55e;
+            --nav-bg: #0b1220;
+        }
+
+        /* LIGHT MODE */
+        body.light {
+            --bg-color: #f4f6f9;
+            --card-color: #ffffff;
+            --text-color: #111;
+            --accent: #2563eb;
+            --hover: #16a34a;
+            --nav-bg: #ffffff;
+        }
+
+        
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: 0.3s;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px;
+            color: var(--accent);
+            animation: fadeDown 1s ease;
+        }
+
+        nav {
+            background: var(--nav-bg);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 10px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+       
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: var(--card-color);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            animation: fadeUp 1s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .toggle {
+            position: fixed;
+            right: 20px;
+            top: 20px;
+
+            width: 45px;
+            height: 45px;
+
+            border: none;
+            border-radius: 10px;
+
+            cursor: pointer;
+            background: var(--accent);
+            color: white;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            z-index: 1000;
+            transition: 0.3s;
+        }
+
+        .toggle:hover {
+            transform: scale(1.1);
+            background: var(--hover);
+        }
+
+        
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<button class="toggle" onclick="toggleTheme()">☀</button>
+
+<h1>📚 Dashboard</h1>
+
+<nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="addbook.html">Add Book</a>
+    <a href="managebooks.html">Manage Books</a>
+    <a href="issuebooks.html">Issue Books</a>
+    <a href="returnbooks.html">Return Books</a>
+    <a href="students.html">Students</a>
+    <a href="reports.html">Reports</a>
+    <a href="settings.html">Settings</a>
+</nav>
+
+<div class="container">
+
+    <div class="card">
+        <h2>📘 Total Books</h2>
+        <p id="totalBooks">0</p>
+    </div>
+
+    <div class="card">
+        <h2>📤 Issued Books</h2>
+        <p id="issuedBooks">0</p>
+    </div>
+
+    <div class="card">
+        <h2>📗 Available</h2>
+        <p id="availableBooks">0</p>
+    </div>
+
+    <div class="card">
+        <h2>👨‍🎓 Students</h2>
+        <p id="students">80</p>
+    </div>
+
+</div>
+
+<script src="app.js">
+
+   
+    // function toggleTheme() {
+    //     document.body.classList.toggle("light");
+    // }
+
+    // function loadDashboard() {
+
+    //     let books = JSON.parse(localStorage.getItem("books")) || [];
+    //     let issued = JSON.parse(localStorage.getItem("issued")) || [];
+
+    //     document.getElementById("totalBooks").innerText = books.length;
+
+    //     document.getElementById("issuedBooks").innerText = issued.length;
+
+    //     document.getElementById("availableBooks").innerText = books.length - issued.length;
+    // }
+
+    // loadDashboard();
+
+</script>
+
+</body>
+</html>
